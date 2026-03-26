@@ -1,0 +1,244 @@
+/* ============================================================
+   NEERAJ SAI KUMAR GUNNAM — Cloud & DevOps Portfolio Styles
+   ============================================================ */
+
+:root {
+  --bg-base:      #020817;
+  --bg-mid:       #050f24;
+  --accent-blue:  #3b82f6;
+  --accent-cyan:  #06b6d4;
+  --accent-green: #10b981;
+  --accent-purple:#8b5cf6;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-base);
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+/* ---------- Fixed background layer ---------- */
+#devops-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(59,130,246,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139,92,246,0.07) 0%, transparent 55%),
+    linear-gradient(160deg, #020817 0%, #050f24 40%, #060d1f 70%, #020817 100%);
+}
+
+/* Blueprint grid overlay */
+#devops-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 30%, transparent 80%);
+}
+
+/* Floating SVG icons */
+#devops-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='1' opacity='0.12'%3E%3Crect x='2' y='3' width='20' height='14' rx='2'/%3E%3Cpath d='M8 21h8M12 17v4'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 24 24' fill='none' stroke='%2306b6d4' stroke-width='1' opacity='0.10'%3E%3Cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='1' opacity='0.09'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E");
+  background-position: 5% 15%, 75% 25%, 40% 70%;
+  background-repeat: no-repeat;
+  background-size: 120px, 100px, 90px;
+  animation: floatIcons 20s ease-in-out infinite alternate;
+}
+
+@keyframes floatIcons {
+  0%   { background-position: 5% 15%, 75% 25%, 40% 70%; opacity: 0.6; }
+  100% { background-position: 7% 20%, 73% 30%, 42% 65%; opacity: 0.8; }
+}
+
+/* ---------- CI/CD pipeline top strip ---------- */
+#cicd-pipeline {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 50;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    transparent 0%, #3b82f6 20%, #06b6d4 40%,
+    #10b981 60%, #8b5cf6 80%, transparent 100%);
+  background-size: 200% 100%;
+  animation: pipelineFlow 4s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes pipelineFlow {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---------- Floating terminal text ---------- */
+.terminal-float {
+  position: fixed;
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  color: rgba(16,185,129,0.15);
+  pointer-events: none;
+  z-index: 1;
+  white-space: pre;
+  line-height: 1.6;
+  user-select: none;
+  animation: termDrift 30s ease-in-out infinite;
+}
+.terminal-float:nth-of-type(1) { top: 15%; left: 1%; animation-duration: 28s; }
+.terminal-float:nth-of-type(2) { top: 55%; right: 1%; animation-duration: 35s; animation-delay: -12s; }
+
+@keyframes termDrift {
+  0%,100% { transform: translateY(0);    opacity: 0.7; }
+  50%      { transform: translateY(-18px); opacity: 1;   }
+}
+
+/* ---------- tsParticles ---------- */
+#tsparticles {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+/* ---------- Content stacking above bg ---------- */
+#__next > div { position: relative; z-index: 2; }
+main, header, footer, section { position: relative; z-index: 2; }
+header { z-index: 40 !important; background: rgba(2,8,23,0.95) !important; backdrop-filter: blur(12px) !important; }
+main { padding-top: 72px; }
+
+/* ---------- Glassmorphism cards ---------- */
+.glass-card {
+  background: rgba(5,15,36,0.6) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgba(59,130,246,0.14) !important;
+  transition: box-shadow 0.3s, border-color 0.3s, transform 0.2s;
+}
+.glass-card:hover {
+  box-shadow: 0 0 24px rgba(59,130,246,0.18), 0 0 8px rgba(16,185,129,0.1) !important;
+  border-color: rgba(59,130,246,0.32) !important;
+}
+
+/* ---------- Neon text ---------- */
+.neon-text {
+  text-shadow: 0 0 30px rgba(59,130,246,0.3), 0 0 60px rgba(139,92,246,0.15);
+}
+
+/* ---------- Section pill ---------- */
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+
+/* ---------- Section title ---------- */
+.section-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #e2e8f0 0%, #93c5fd 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 20px rgba(59,130,246,0.5), 0 0 40px rgba(139,92,246,0.25);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: #93c5fd;
+  border: 1px solid rgba(59,130,246,0.4);
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+.btn-outline:hover {
+  background: rgba(59,130,246,0.1);
+  box-shadow: 0 0 16px rgba(59,130,246,0.3);
+  transform: translateY(-1px);
+}
+
+/* ---------- Input fields ---------- */
+.input-field {
+  width: 100%;
+  background: rgba(5,15,36,0.7);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #e2e8f0;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.input-field:focus {
+  border-color: rgba(59,130,246,0.5);
+  box-shadow: 0 0 12px rgba(59,130,246,0.2);
+}
+.input-field::placeholder { color: #475569; }
+
+/* ---------- Utilities ---------- */
+.shadow-cyber-glow {
+  box-shadow: 0 0 16px rgba(59,130,246,0.25), 0 0 4px rgba(16,185,129,0.15);
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.3); border-radius: 4px; }
+
+.fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-up.appear { opacity: 1; transform: translateY(0); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 0.8s linear infinite; }
+
+@keyframes pulse-soft { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+.animate-pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+
+@media (max-width: 768px) {
+  .terminal-float { display: none; }
+}
